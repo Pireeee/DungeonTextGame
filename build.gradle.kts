@@ -24,5 +24,8 @@ kotlin {
     jvmToolchain(19)
 }
 application{
-    mainClass.set("MainKt")
+    mainClass.set("fr.MainKt")
+}
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
 }
