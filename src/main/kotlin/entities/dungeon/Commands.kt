@@ -67,7 +67,7 @@ class MoveForwardCommand : Command {
 class QuitCommand : Command {
     override fun execute(player: Player, dungeon: Dungeon): MoveResult {
         println("Exiting game. Goodbye!")
-        return MoveResult.END_OF_DUNGEON
+        return MoveResult.END_OF_GAME
     }
 }
 

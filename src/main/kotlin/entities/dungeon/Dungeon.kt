@@ -54,7 +54,7 @@ class Dungeon(rooms: Int, roomSize: Int, isRandom:Boolean = true){
 
             currentRoom.removePlayer(fromX, fromY)
             currentRoomIndex++
-            roomsArray[currentRoomIndex].placePlayer(player, toX, toY)
+            roomsArray[currentRoomIndex].placePlayer(player)
             println("You moved to room $currentRoomIndex")
             return MoveResult.MOVED_TO_NEXT_ROOM
         }

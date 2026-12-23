@@ -141,4 +141,22 @@ class MovementsTests {
         // Then
         assertTrue(dungeon.roomsArray[0].getCell(1, 4) is PlayerCell)
     }
+
+    @Test
+    fun `When player enters the next room, then its door is still there`() {
+        // Given : les deux portes sont à la même position
+        dungeon.setRoom(RoomBuilder().setRandom(false).placePlayer(2, 1, player).placeDoor(2, 2).build(), 0)
+        dungeon.setRoom(RoomBuilder().setRandom(false).placeDoor(2, 2).build(), 1)
+        // When
+        val playerMoved = MoveSouthCommand().execute(player, dungeon)
+        // Then
+        assertTrue(playerMoved == MoveResult.MOVED_TO_NEXT_ROOM)
+        assertTrue(dungeon.roomsArray[1].getCell(2, 2) is DoorCell)
+        assertTrue(dungeon.roomsArray[1].getCell(0, 0) is PlayerCell)
+    }
+
+    @Test
+    fun `When player quits, then the game ends without a victory`() {
+        assertTrue(QuitCommand().execute(player, dungeon) == MoveResult.END_OF_GAME)
+    }
 }
